@@ -1,0 +1,44 @@
+:root{--bg:#fff;--ink:#1c2430;--muted:#5d6877;--line:#e3e6ea;--soft:#f6f7f9;--accent:#27445f;
+--block:#a63a2f;--review:#9a6a1a;--ok:#2f6b4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:600;margin:0}
+h1{font-size:28px}h2{font-size:19px;margin-bottom:6px}
+header{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;
+max-width:1120px;margin:0 auto;padding:36px 24px 20px;border-bottom:1px solid var(--line)}
+.sub,.muted{color:var(--muted);margin:4px 0 12px;max-width:62ch}
+.env{font-size:13px;color:var(--muted)}
+main{max-width:1120px;margin:0 auto;padding:24px;display:grid;gap:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:6px;padding:20px;background:#fff;min-width:0;overflow-x:auto}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--line);border-radius:6px}
+.kpi{padding:18px 20px;border-right:1px solid var(--line)}.kpi:last-child{border-right:0}
+.kpi b{display:block;font:600 28px "Iowan Old Style",Georgia,serif;color:var(--accent)}
+.kpi span{color:var(--muted);font-size:13px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+input,select{font:inherit;color:var(--ink);padding:8px 10px;border:1px solid #cfd4da;border-radius:4px;background:#fff}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font:inherit;padding:8px 14px;border:1px solid #cfd4da;background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{background:var(--soft)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#1d3550}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{font-weight:600}.BLOCK{color:var(--block)}.REVIEW{color:var(--review)}.APPROVE,.stable{color:var(--ok)}
+.moderate{color:var(--review)}.significant{color:var(--block)}
+.verdict{display:flex;align-items:baseline;gap:14px;margin:8px 0 4px}
+.verdict .d{font:600 30px "Iowan Old Style",Georgia,serif}
+.facts{color:var(--muted);font-size:13px;margin-bottom:14px}
+.bars{display:grid;gap:8px;margin-top:8px}
+.bar{display:grid;grid-template-columns:120px 1fr 80px;gap:10px;align-items:center;font-size:13px}
+.track{position:relative;height:10px;background:var(--soft)}
+.track i{position:absolute;top:0;bottom:0}
+.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #b8bec6}
+.pos{background:var(--block)}.neg{background:var(--ok)}
+.err{color:var(--block)}
