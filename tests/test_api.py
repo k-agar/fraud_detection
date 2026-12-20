@@ -63,8 +63,25 @@ def test_concurrent_retries_are_persisted_once(client):
 
 @pytest.mark.skipif(not os.getenv("TEST_DATABASE_URL") or not os.getenv("TEST_REDIS_URL"),
                     reason="Requires dedicated PostgreSQL and Redis test services")
-def test_postgres_redis_integration():
+def test_postgres_redis_integration(tmp_path):
     prefix = "test-" + uuid.uuid4().hex
+    # Ingest labeled examples using PostgreSQL COPY before serving requests.
+    import duckdb
+    from fraud.ingest import load
+    from fraud.data import build_features
+    source = tmp_path / "history.csv"
+    source.write_text(
+        "transaction_id,account_id,event_time,kind,amount,balance_before,label\n"
+        f"{prefix}-history-1,{prefix}-history,1754000000,PAYMENT,25,100,0\n"
+        f"{prefix}-history-2,{prefix}-history,1754000060,TRANSFER,50,100,1\n"
+    )
+    load(source, os.environ["TEST_DATABASE_URL"])
+    parquet = tmp_path / "pg-features.parquet"
+    build_features(source, parquet, os.environ["TEST_DATABASE_URL"])
+    with duckdb.connect() as con:
+        rows = con.execute("SELECT count_24h FROM read_parquet(?) WHERE transaction_id=?",
+                           [str(parquet), prefix + "-history-2"]).fetchall()
+    assert rows == [(1,)]
     with TestClient(create_app(database_url=os.environ["TEST_DATABASE_URL"], redis_url=os.environ["TEST_REDIS_URL"])) as client:
         health = client.get("/health").json()
         assert health["database"] == "postgresql" and health["redis"] is True

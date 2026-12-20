@@ -40,3 +40,16 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
+      - name: Benchmark HTTP scoring with PostgreSQL and Redis
+        shell: bash
+        run: |
+          export DATABASE_URL="$TEST_DATABASE_URL" REDIS_URL="$TEST_REDIS_URL"
+          uvicorn fraud.api:app --host 127.0.0.1 --port 8000 > /tmp/fraud-api.log 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/health; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8000/health
+          python -m scripts.benchmark --requests 200 --concurrency 8 --output artifacts/ci-latency.json

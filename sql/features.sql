@@ -16,7 +16,7 @@ WITH history AS (
 SELECT transaction_id, event_time, label,
        amount, balance_before,
        amount / GREATEST(balance_before, 1.0) AS amount_balance_ratio,
-       (event_time % 86400) / 3600.0 AS hour_of_day,
+       MOD(event_time, 86400) / 3600.0 AS hour_of_day,
        CASE WHEN kind = 'PAYMENT' THEN 1 ELSE 0 END AS is_payment,
        CASE WHEN kind = 'TRANSFER' THEN 1 ELSE 0 END AS is_transfer,
        CASE WHEN kind = 'CASH_OUT' THEN 1 ELSE 0 END AS is_cash_out,
