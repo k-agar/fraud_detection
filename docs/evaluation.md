@@ -14,6 +14,17 @@ The bundled model consists of the XGBoost native JSON export and a JSON file wit
 
 ## Local service verification
 
-The offline training, feature engineering, API, SQLite persistence, concurrent retry handling and native model loading were exercised locally. A PostgreSQL/Redis integration test is included for a dedicated test environment. Local execution did not permit the network/Unix sockets necessary to initialize database services, so a full Docker Compose and PostgreSQL/Redis latency run was not verified in the build environment. The local benchmark is clearly labeled in `local-latency.json`.
+The offline training, feature engineering, API, SQLite persistence, concurrent retry handling and native model loading were exercised locally. Local execution did not permit the network/Unix sockets necessary to initialize database services, so PostgreSQL and Redis were exercised separately in GitHub Actions.
+
+[Hosted verification run 50618188259](https://github.com/k-agar/fraud_detection/actions/runs/50618188259) passed all 11 tests, including PostgreSQL bulk COPY, the PostgreSQL window query, online feature parity, row locking and Redis retry caching. The full PaySim feature corpus was processed locally with DuckDB; the hosted database integration used a small test corpus.
+
+The same hosted run started Uvicorn over HTTP and executed 200 new scoring requests followed by 200 exact retries, with eight concurrent workers:
+
+| Phase | p50 ms | p95 ms | p99 ms | Mean ms | Requests/sec | Cache hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| New transactions | 37.389 | 50.000 | 61.876 | 38.272 | 206.71 | 0 |
+| Exact retries | 8.658 | 12.930 | 19.740 | 9.312 | 816.02 | 200 |
+
+These numbers are specific to the CI runner and its small test database. They do not establish performance on a populated production-scale PostgreSQL table or a real customer workload. The separate local SQLite benchmark is in `local-latency.json`.
 
 The dataset contains synthetic mobile-money activity, not actual customers' transactions. The high holdout metrics are specific to this simulated data and its feature relationships.

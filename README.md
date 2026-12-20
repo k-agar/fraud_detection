@@ -230,7 +230,14 @@ python -m scripts.query_plan --account C123456 --event-time 1737000000
 
 Set `DATABASE_URL` first and substitute an account that exists in your loaded data.
 
-A measured local ASGI/SQLite latency run (200 requests per phase, eight concurrent workers) produced p99 latency of 138.53 ms for new transactions and 19.50 ms for exact retries. The detailed measurements are in [docs/local-latency.json](docs/local-latency.json). This demonstrates the benchmarking procedure only: it excludes the network, PostgreSQL and Redis. Production latency, cache-hit rates and index speedups have not been established by that local run.
+The [verified GitHub Actions run](https://github.com/k-agar/fraud_detection/actions/runs/50618188259) started FastAPI, PostgreSQL 16 and Redis 7 and benchmarked 200 requests per phase with eight concurrent workers.
+
+| HTTP benchmark | p50 | p95 | p99 | Requests/sec | Cache hits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New transactions | 37.39 ms | 50.00 ms | 61.88 ms | 206.71 | 0/200 |
+| Exact retries | 8.66 ms | 12.93 ms | 19.74 ms | 816.02 | 200/200 |
+
+The hosted benchmark used a small test database, not a PostgreSQL table populated with all 6.36 million historical rows. It measures the local HTTP serving path in the CI environment, not production service latency or a quantified index speedup. The separate [local ASGI/SQLite run](docs/local-latency.json) excludes the network and Redis.
 
 ## Tests
 
@@ -238,7 +245,7 @@ A measured local ASGI/SQLite latency run (200 requests per phase, eight concurre
 python -m pytest -q
 ```
 
-The tests cover offline/online feature parity (including boundary conditions), threshold-cost minimization, PSI, SHAP additivity, a small end-to-end training run, request validation, idempotency and concurrent retries. A PostgreSQL/Redis integration test runs when dedicated `TEST_DATABASE_URL` and `TEST_REDIS_URL` variables are set. The GitHub Actions workflow provides those services.
+The tests cover offline/online feature parity (including boundary conditions), threshold-cost minimization, PSI, SHAP additivity, a small end-to-end training run, request validation, idempotency and concurrent retries. A PostgreSQL/Redis integration test runs when dedicated `TEST_DATABASE_URL` and `TEST_REDIS_URL` variables are set. The GitHub Actions workflow provides those services. All 11 tests passed in the [verified integration run](https://github.com/k-agar/fraud_detection/actions/runs/50618188259).
 
 ## Repository structure
 
