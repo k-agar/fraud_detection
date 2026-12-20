@@ -1,0 +1,33 @@
+{
+  "transport": "in_process_ASGI_TestClient",
+  "concurrency": 8,
+  "health": {
+    "status": "ok",
+    "database": "sqlite",
+    "redis": false,
+    "model_version": "20261220T110959Z"
+  },
+  "phases": [
+    {
+      "mode": "unique_requests",
+      "requests": 200,
+      "p50_ms": 73.095,
+      "p95_ms": 97.938,
+      "p99_ms": 138.53,
+      "mean_ms": 76.81,
+      "requests_per_second": 102.16,
+      "cache_hits": 0
+    },
+    {
+      "mode": "idempotent_retries",
+      "requests": 200,
+      "p50_ms": 10.525,
+      "p95_ms": 17.466,
+      "p99_ms": 19.498,
+      "mean_ms": 11.43,
+      "requests_per_second": 684.67,
+      "cache_hits": 0
+    }
+  ],
+  "limitation": "SQLite demo, no network, no Redis. This is not production latency."
+}

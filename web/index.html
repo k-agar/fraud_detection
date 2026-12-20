@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Transaction risk scoring and fraud model monitoring dashboard">
+  <title>Fraud Detection | Risk Desk</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">FD</span><div><strong>Risk Desk</strong><small>Fraud detection</small></div></div>
+    <nav><a href="#overview" class="nav-link active">Overview</a><a href="#score" class="nav-link">Score transaction</a><a href="#activity" class="nav-link">Transaction log</a><a href="#monitoring" class="nav-link">Drift monitoring</a><a href="#performance" class="nav-link">Model performance</a></nav>
+    <a class="docs" href="/docs" target="_blank" rel="noopener">API documentation <span>↗</span></a>
+    <div class="system"><span id="health-dot" class="status-dot"></span><div><b id="health-label">Connecting</b><small id="health-detail">Checking service status</small></div></div>
+  </aside>
+  <main>
+    <header id="overview" class="header">
+      <div><p class="eyebrow">Transaction monitoring</p><h1>Fraud risk overview</h1></div>
+      <button id="refresh" class="secondary">Refresh data</button>
+    </header>
+    <div id="notice" class="notice" hidden role="status"></div>
+    <section class="metrics" aria-label="Summary">
+      <article class="metric"><p>Training corpus</p><strong id="corpus">—</strong><small id="corpus-detail">Dataset rows</small></article>
+      <article class="metric"><p>Scored transactions</p><strong id="scored">—</strong><small>Persisted live requests</small></article>
+      <article class="metric"><p>Flagged for review</p><strong id="flagged">—</strong><small id="flag-rate">Review rate —</small></article>
+      <article class="metric"><p>Test average precision</p><strong id="ap">—</strong><small id="test-detail">Held-out period</small></article>
+    </section>
+    <div class="main-grid" id="score">
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Score a transaction</h2><p>Evaluate a new payment or transfer against the trained model.</p></div></div>
+        <form id="score-form">
+          <div class="form-grid">
+            <label>Transaction ID<input id="transaction-id" name="transaction_id" required autocomplete="off"></label>
+            <label>Account ID<input name="account_id" value="demo-account" required autocomplete="off"></label>
+            <label>Transaction type<select name="kind"><option>PAYMENT</option><option>TRANSFER</option><option>CASH_OUT</option><option>CASH_IN</option><option>DEBIT</option></select></label>
+            <label>Event time (UTC)<input name="event_time" id="event-time" type="datetime-local" step="1" required></label>
+            <label>Amount<input name="amount" type="number" value="1500" min="0" max="1000000000000" step="0.01" required></label>
+            <label>Balance before<input name="balance_before" type="number" value="12000" min="0" max="1000000000000" step="0.01" required></label>
+          </div>
+          <div class="form-actions"><button id="submit-score" type="submit">Run risk assessment</button><button type="button" id="sample" class="secondary">New sample</button></div>
+          <p class="muted" id="form-message" role="status">Amounts are expressed in the dataset's accounting units.</p>
+        </form>
+      </section>
+      <section class="panel assessment" aria-live="polite">
+        <div class="panel-heading"><div><h2>Risk assessment</h2><p>Calibrated probability and local model explanation.</p></div><span id="decision" class="pill neutral">Awaiting score</span></div>
+        <div id="assessment-empty" class="empty"><div class="empty-symbol">···</div><p>Submit a transaction to see its estimated fraud risk and contributing factors.</p></div>
+        <div id="assessment-result" hidden>
+          <div class="risk-head"><div><small>Fraud probability</small><strong id="risk-value">—</strong></div><div class="threshold-label">Review threshold <b id="threshold">—</b></div></div>
+          <div class="risk-track"><div id="risk-bar"></div><div id="threshold-mark" title="Review threshold"></div></div>
+          <h3>Top contributing features</h3>
+          <div id="explanation" class="contribution-list"></div>
+          <p class="muted">Positive contributions increase the raw model margin; negative contributions decrease it.</p>
+        </div>
+      </section>
+    </div>
+    <section id="activity" class="panel">
+      <div class="panel-heading"><div><h2>Recent transactions</h2><p>Latest decisions from the persisted scoring log.</p></div><span class="pill neutral" id="activity-count">0 shown</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Account</th><th>Type</th><th class="number">Amount</th><th class="number">Risk</th><th>Decision</th><th>Event time (UTC)</th></tr></thead><tbody id="transactions"><tr><td colspan="7" class="empty-table">No transactions have been scored yet.</td></tr></tbody></table></div>
+    </section>
+    <div class="main-grid lower">
+      <section id="monitoring" class="panel"><div class="panel-heading"><div><h2>Feature drift</h2><p>Population Stability Index against the training reference.</p></div><span id="drift-state" class="pill neutral">Waiting</span></div>
+        <div id="drift" class="empty">At least 30 scored transactions are needed to estimate drift.</div>
+        <p class="muted">PSI below 0.10: stable · 0.10–0.25: watch · 0.25 and above: high.</p>
+      </section>
+      <section id="performance" class="panel"><div class="panel-heading"><div><h2>Model comparison</h2><p>Mean average precision across expanding time windows.</p></div></div>
+        <div id="model-comparison" class="bars"></div>
+        <dl class="model-stats"><div><dt>Selected model</dt><dd id="model-name">—</dd></div><div><dt>Test ROC-AUC</dt><dd id="roc">—</dd></div><div><dt>Precision</dt><dd id="precision">—</dd></div><div><dt>Recall</dt><dd id="recall">—</dd></div></dl>
+      </section>
+    </div>
+    <footer>Research and demonstration system. Scores recommend a review; they do not establish fraud.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,264 @@
+{
+  "dataset": {
+    "source": "paysim",
+    "feature_rows": 6362620,
+    "fraud_rows": 8213
+  },
+  "selected_model": "xgboost_weighted",
+  "model_version": "20261220T110959Z",
+  "features": [
+    "amount",
+    "balance_before",
+    "amount_balance_ratio",
+    "hour_of_day",
+    "is_payment",
+    "is_transfer",
+    "is_cash_out",
+    "is_cash_in",
+    "is_debit",
+    "count_1h",
+    "count_24h",
+    "amount_1h",
+    "amount_24h",
+    "avg_amount_24h"
+  ],
+  "cross_validation": {
+    "logistic_weighted": {
+      "fold_average_precision": [
+        0.2702129284796359,
+        0.13433508494425045,
+        0.19825750822281765
+      ],
+      "mean_average_precision": 0.20093517388223467
+    },
+    "logistic_smote": {
+      "fold_average_precision": [
+        0.35749958849465135,
+        0.21634095004552573,
+        0.2772527940738511
+      ],
+      "mean_average_precision": 0.2836977775380094
+    },
+    "xgboost_weighted": {
+      "fold_average_precision": [
+        0.9312956933062104,
+        0.8630092468479785,
+        0.8506273276710237
+      ],
+      "mean_average_precision": 0.8816440892750709
+    },
+    "isolation_forest": {
+      "fold_average_precision": [
+        0.08393404239805335,
+        0.03510169004188113,
+        0.02271980476846576
+      ],
+      "mean_average_precision": 0.04725184573613341
+    }
+  },
+  "folds": [
+    {
+      "train_start": 1735693200,
+      "train_end_exclusive": 1735945200,
+      "validation_start": 1735945200,
+      "validation_end_exclusive": 1736197200,
+      "train_rows": 400000,
+      "validation_rows": 400000
+    },
+    {
+      "train_start": 1735693200,
+      "train_end_exclusive": 1736197200,
+      "validation_start": 1736197200,
+      "validation_end_exclusive": 1736449200,
+      "train_rows": 400000,
+      "validation_rows": 400000
+    },
+    {
+      "train_start": 1735693200,
+      "train_end_exclusive": 1736449200,
+      "validation_start": 1736449200,
+      "validation_end_exclusive": 1736701200,
+      "train_rows": 400000,
+      "validation_rows": 400000
+    }
+  ],
+  "sampling_cap_per_train_validation_slice": 400000,
+  "split_rows": {
+    "train_total": 3792821,
+    "train_fit": 400000,
+    "calibration_total": 640882,
+    "calibration_fit": 400000,
+    "threshold_total": 635394,
+    "threshold_fit": 400000,
+    "test_total": 1293523,
+    "test_evaluated": 1293523
+  },
+  "time_boundaries": {
+    "train_end_exclusive": 1736701200,
+    "calibration_end_exclusive": 1736852400,
+    "threshold_end_exclusive": 1736967600
+  },
+  "cost_assumptions": {
+    "false_positive": 1,
+    "false_negative": 25
+  },
+  "threshold_tuning": {
+    "threshold": 0.033840385114919935,
+    "calibration": "sigmoid_on_disjoint_period",
+    "observed_tuning_cost": 515.0
+  },
+  "test": {
+    "rows": 1293523,
+    "positive_rows": 4258,
+    "prevalence": 0.003291785302619281,
+    "average_precision": 0.957662075476819,
+    "roc_auc": 0.9991768952899979,
+    "brier_score": 0.0007099965470360813,
+    "precision": 0.754195094965886,
+    "recall": 0.9605448567402537,
+    "f1": 0.8449540336742072,
+    "threshold": 0.033840385114919935,
+    "confusion_matrix": {
+      "tn": 1287932,
+      "fp": 1333,
+      "fn": 168,
+      "tp": 4090
+    },
+    "illustrative_cost": 5533.0
+  },
+  "shap_importance": [
+    {
+      "feature": "amount_balance_ratio",
+      "mean_abs_shap": 4.994074821472168
+    },
+    {
+      "feature": "is_payment",
+      "mean_abs_shap": 0.9828684329986572
+    },
+    {
+      "feature": "hour_of_day",
+      "mean_abs_shap": 0.9104329943656921
+    },
+    {
+      "feature": "amount",
+      "mean_abs_shap": 0.7928841710090637
+    },
+    {
+      "feature": "balance_before",
+      "mean_abs_shap": 0.6949606537818909
+    },
+    {
+      "feature": "is_cash_in",
+      "mean_abs_shap": 0.6906120181083679
+    },
+    {
+      "feature": "is_transfer",
+      "mean_abs_shap": 0.3074897229671478
+    },
+    {
+      "feature": "is_cash_out",
+      "mean_abs_shap": 0.3066520690917969
+    },
+    {
+      "feature": "is_debit",
+      "mean_abs_shap": 0.012519369833171368
+    },
+    {
+      "feature": "count_1h",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "count_24h",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "amount_1h",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "amount_24h",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "avg_amount_24h",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "test_feature_drift": {
+    "status": "stable",
+    "samples": 1293523,
+    "features": [
+      {
+        "feature": "hour_of_day",
+        "psi": 0.06731,
+        "status": "stable"
+      },
+      {
+        "feature": "amount",
+        "psi": 0.00475,
+        "status": "stable"
+      },
+      {
+        "feature": "amount_balance_ratio",
+        "psi": 0.00233,
+        "status": "stable"
+      },
+      {
+        "feature": "balance_before",
+        "psi": 0.00116,
+        "status": "stable"
+      },
+      {
+        "feature": "is_cash_out",
+        "psi": 0.00102,
+        "status": "stable"
+      },
+      {
+        "feature": "is_transfer",
+        "psi": 0.00024,
+        "status": "stable"
+      },
+      {
+        "feature": "is_payment",
+        "psi": 0.00023,
+        "status": "stable"
+      },
+      {
+        "feature": "is_debit",
+        "psi": 0.00016,
+        "status": "stable"
+      },
+      {
+        "feature": "is_cash_in",
+        "psi": 4e-05,
+        "status": "stable"
+      },
+      {
+        "feature": "count_1h",
+        "psi": 0.0,
+        "status": "stable"
+      },
+      {
+        "feature": "count_24h",
+        "psi": 0.0,
+        "status": "stable"
+      },
+      {
+        "feature": "amount_1h",
+        "psi": 0.0,
+        "status": "stable"
+      },
+      {
+        "feature": "amount_24h",
+        "psi": 0.0,
+        "status": "stable"
+      },
+      {
+        "feature": "avg_amount_24h",
+        "psi": 0.0,
+        "status": "stable"
+      }
+    ]
+  },
+  "training_seconds": 16.37
+}
